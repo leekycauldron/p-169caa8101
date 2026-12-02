@@ -30,10 +30,10 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
   the workbook unless a reference file is missing something.
 - Website spec: `reference/website-proposal.md`.
 - `docs/` — the site: one page (`index.html`), plain HTML/CSS/vanilla JS, no build step, opens from `file://`.
-  Pick a name, then a sidebar switches sections (Start here, ideas, charts, spreadsheet, questions, hard questions,
-  all numbers, what-if, glossary); state is in the URL hash (`#bryson/charts`). Laptop layout is sidebar + content +
-  an always-visible cheat-sheet rail; questions use a list-and-detail view. All section code is in
-  `docs/assets/app.js`; helpers in `site.js`, `charts.js`, `model.js`; content in `docs/data/*.js` as `window.X = …`.
+  Pick a name, then five numbered steps in a sidebar: Understand, See it, Say it, Practise, Look up. State is in the
+  URL hash (`#bryson/see`). Each step shows one thing at a time, chosen from a list beside it (list + detail).
+  Section code is in `docs/assets/app.js`, styles in `app.css` (type, spacing and radius scales are stated at the top;
+  keep to them), helpers in `site.js`, `charts.js`, `model.js`; content in `docs/data/*.js` as `window.X = …`.
 - `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
 - `docs/data/sheets.js` is generated: workbook excerpts shown on member pages, built by `node tools/build-sheets.js`
   from `reference/raw/xlsx_*.tsv` (ranges, labels and highlights are in the `SPEC` at the top of that script).
@@ -61,8 +61,9 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
 - Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
   Not published.
-- Site kept minimal on request: one page, no talk-track, hand-off or team-rehearsal sections, no explanatory notes or
-  footer. Use the full width on laptops; avoid long single-column scrolling.
+- Design rules agreed with the user: one page; one primary thing per screen; show little at once (no always-on
+  side panels, few tags, few boxes); big type; use the laptop width with list-and-detail rather than long scrolling.
+  No talk-track, hand-off or team-rehearsal sections, no explanatory filler or footer.
 - The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
 - Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
   published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes

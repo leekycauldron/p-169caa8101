@@ -47,7 +47,7 @@
     var out = [], re = /\bW(\d+)\b/g, last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) out.push(text.slice(last, m.index));
-      out.push(el('a', { href: '#hard/W' + m[1], text: 'W' + m[1] }));
+      out.push(el('a', { href: '#practise/hard/W' + m[1], text: 'hard question W' + m[1] }));
       last = m.index + m[0].length;
     }
     if (last < text.length) out.push(text.slice(last));

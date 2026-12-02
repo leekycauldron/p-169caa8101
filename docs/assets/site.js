@@ -196,7 +196,6 @@
       })
     ]));
     document.body.insertBefore(header, document.body.firstChild);
-    document.body.appendChild(el('footer', {}, 'Study aid for Group 13, not a graded deliverable. Answers are drafts until the member who owns the section has checked them against the model. Progress is stored only in this browser.'));
   }
 
   window.Prep = {

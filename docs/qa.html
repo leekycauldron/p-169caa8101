@@ -10,7 +10,6 @@
 <body data-page="qa">
 <main>
   <h1>Shared Q&amp;A</h1>
-  <p class="lede">Everyone learns all of it. Say the conclusion first, then one or two sentences of support.</p>
 
   <div class="chips" role="tablist" id="modes"></div>
 
@@ -31,7 +30,7 @@
   <section id="drill" hidden>
     <div class="stage">
       <div class="row" style="justify-content:space-between"><span class="note" id="dStats"></span><span class="clock" id="dClock">0:30</span></div>
-      <div id="dCard"><p class="note">Random card from the filtered set, 30 seconds to answer out loud, then reveal and mark yourself. Shaky and missed cards come back sooner.</p></div>
+      <div id="dCard"><p class="note">Random card, 30 seconds, then reveal and mark yourself.</p></div>
       <div class="row" id="dBtns"></div>
     </div>
   </section>
@@ -42,7 +41,7 @@
         <span class="clock" id="rClock">7:00</span>
         <span class="row"><button id="rStart" class="primary">Start 7:00</button><button id="rReset" class="small">Reset</button></span>
       </div>
-      <p class="note">For a Zoom call: one person shares this screen and plays grader. Each draw names who answers. Everyone gets a question before anyone gets a second, and nobody gets their own section twice in a row.</p>
+      <p class="note">Each draw names who answers.</p>
       <div class="chips" id="rWho" aria-label="Members present"></div>
       <div id="rCard"></div>
       <div class="row"><button id="rDraw" class="primary">Draw a question</button><button id="rReveal" hidden>Show answer</button></div>

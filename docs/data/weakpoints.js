@@ -98,7 +98,6 @@ window.OPEN_ITEMS = [
   { id: 'O5', text: 'Why 2026 marketing is 32.5% of revenue (a factual reason, checked against the Q3 filing).', links: ['W11'] },
   { id: 'O7', text: 'The presentation date and time (window: 30 Nov – 5 Dec 2026).', links: [] },
   { id: 'O8', text: 'Whether the team accepts the proposed defences, especially W2, W3 and W7.', links: ['W2', 'W3', 'W7'] },
-  { id: 'O9', text: 'Each member\'s own talk-track beats and hand-off line, and the seconds each speaker gets.', links: [] },
   { id: 'O10', text: 'Probabilities for the three scenarios and the main risks (the guideline asks for a sense of likelihood).', links: ['W13'] },
   { id: 'O11', text: 'Deck housekeeping: the footer page numbers are out of order.', links: [] },
   { id: 'O12', text: 'Workbook housekeeping: internal hand-off notes are still visible on the revenue sheet.', links: [] },

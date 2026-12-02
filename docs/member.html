@@ -23,8 +23,7 @@
 
   if (!w) {
     main.appendChild(el('h1', { text: 'Member pages' }));
-    main.appendChild(el('p', { class: 'lede', text: 'One page per person, same layout: your part, how it works, the numbers and the questions.' }));
-    var g = el('div', { class: 'grid' });
+        var g = el('div', { class: 'grid' });
     P.ORDER.forEach(function (k) {
       g.appendChild(el('a', { class: 'panel', href: 'member.html?who=' + k, style: 'text-decoration:none;color:inherit;margin:0' }, [
         el('h3', { text: MEMBERS[k].name }), el('div', { class: 'note', text: MEMBERS[k].part })
@@ -37,7 +36,6 @@
   var M = MEMBERS[w];
   document.title = 'HIMS pitch prep — ' + M.name;
   function h2(t) { main.appendChild(el('h2', { text: t })); }
-  function placeholder(t) { return el('div', { class: 'placeholder' }, [el('b', { text: 'To be drafted' }), el('div', { text: t })]); }
 
   main.appendChild(el('div', { class: 'row', style: 'justify-content:space-between' }, [
     el('h1', { text: M.name + ': ' + M.part }),
@@ -51,7 +49,7 @@
   h2('Your part in one sentence');
   main.appendChild(el('div', { class: 'panel' }, [el('p', { text: M.oneLine }), el('p', {}, [el('span', { class: 'lab', text: 'What it proves' }), M.proves])]));
 
-  h2('Your slides and time budget');
+  h2('Your slides');
   var sl = el('div', { class: 'panel' });
   M.slides.forEach(function (n) {
     var d = DECK[n - 1], from = (d.owner || []).filter(function (o) { return o !== w; }).map(function (o) { return P.NAMES[o]; });
@@ -60,18 +58,10 @@
       el('span', { class: 'note', text: (from.length ? 'Rests on ' + from.join(' and ') + '\'s model work. ' : '') + 'Then ' + hand + '.' })]));
   });
   var others = DECK.filter(function (d) { return d.speaker !== w && (d.owner || []).indexOf(w) >= 0; });
-  if (others.length) sl.appendChild(el('p', { class: 'note', text: 'Your model work is presented by someone else on ' + others.map(function (d) { return 'slide ' + d.n + ' (' + P.NAMES[d.speaker] + ')'; }).join(' and ') + ', so brief them and expect the follow-up questions.' }));
-  sl.appendChild(el('p', { class: 'note', text: 'Guide only: 7 minutes over 10 slides is about 40 seconds a slide, so roughly ' + Math.round(M.slides.length * 42 / 5) * 5 + ' seconds for your ' + M.slides.length + (M.slides.length > 1 ? ' slides' : ' slide') + '. The team has not set exact timings.' }));
+  if (others.length) sl.appendChild(el('p', { class: 'note', text: 'Your model work also appears on ' + others.map(function (d) { return 'slide ' + d.n + ' (' + P.NAMES[d.speaker] + ')'; }).join(' and ') + '' }));
   sl.appendChild(el('p', {}, el('span', { class: 'lab', text: 'What must land from your model part' })));
   sl.appendChild(el('ul', { class: 'plain' }, M.mustLand.map(function (t) { return el('li', { text: t }); })));
   main.appendChild(sl);
-
-  h2('Talk track');
-  main.appendChild(M.talkTrack ? el('ol', { class: 'steps panel' }, M.talkTrack.map(function (t) { return el('li', { text: t }); }))
-    : placeholder('4–6 short cues in ' + M.name + '\'s own words, not a script (reading is penalised). Add them to talkTrack in data/members.js.'));
-  h2('Hand-off line');
-  main.appendChild(M.handoff ? el('div', { class: 'panel', text: M.handoff })
-    : placeholder('The one sentence that passes to the next speaker (see who follows each of your slides above). Add it to handoff in data/members.js.'));
 
   h2('How it works');
   main.appendChild(el('div', { class: 'panel' }, el('ol', { class: 'steps' }, M.how.map(function (t) { return el('li', { text: t }); }))));
@@ -104,7 +94,6 @@
   var own = QA.filter(function (c) { return M.sections.indexOf(c.section) >= 0; });
   var rank = { curveball: 0, core: 1, followup: 2 };
   own.sort(function (a, b) { return (b.weak.length ? 1 : 0) - (a.weak.length ? 1 : 0) || rank[a.level] - rank[b.level]; });
-  main.appendChild(el('p', { class: 'note', text: own.length + ' cards, weak points first. Tap a question to see the answer.' }));
   if (window.WEAKPOINTS) {
     var wp = WEAKPOINTS.filter(function (x) { return M.sections.indexOf(x.section) >= 0; });
     if (wp.length) main.appendChild(el('p', {}, [el('span', { class: 'lab', text: 'Hard questions on your part' })].concat(
@@ -114,8 +103,7 @@
 
   h2('Your cross-training set');
   var cross = QA.filter(function (c) { return c.level === 'core' && M.sections.indexOf(c.section) < 0; });
-  main.appendChild(el('p', { class: 'note' }, [cross.length + ' core questions from everyone else\'s sections plus thesis, risks and concepts. This is what the individual Q&A mark tests. ',
-    el('a', { href: 'qa.html?mode=drill&notmine=1', text: 'Drill them' }), '.']));
+  main.appendChild(el('p', { class: 'note' }, [cross.length + ' core questions from the other sections. ', el('a', { href: 'qa.html?mode=drill&notmine=1', text: 'Drill them' }), '.']));
   cross.forEach(function (c) { main.appendChild(P.qaCard(c)); });
 })();
 </script>

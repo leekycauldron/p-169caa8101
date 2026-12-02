@@ -1,6 +1,5 @@
 // One entry per member; member.html renders them all from the same template.
 // DECK: owner = whose model work the slide rests on; speaker = who presents it (agreed by the team).
-// talkTrack and handoff are null until each member drafts their own (the page shows a placeholder).
 window.DECK = [
   { n: 1, title: 'Recommendation', content: 'SELL, $11.72 vs $17.55, key statistics', owner: null, speaker: 'alexander' },
   { n: 2, title: 'Industry Overview', content: 'Tailwinds and headwinds', owner: null, speaker: 'gareth' },
@@ -20,7 +19,6 @@ window.MEMBERS = {
     oneLine: 'You built the five-year base (FY2021–FY2025 income statement, balance sheet, D&A, CAPEX, working capital) that every forecast ratio is taken from.',
     proves: 'The history shows growth without durable profit: revenue up 8.6× in four years, but gross margin falling since 2023 and operating income negative again in 2026.',
     mustLand: ['Revenue $272M → $2.35B, growth slowing from 94% to 59%.', 'Gross margin 82% (2023) → 73.8% (2025) → about 62% in 2026.', 'Marketing still 39.2% of revenue in 2025.'],
-    talkTrack: null, handoff: null,
     how: [
       'Five years of 10-K figures are typed into the income statement and balance sheet tabs; a check row confirms the balance sheet balances every year.',
       'HIMS\'s cost lines are mapped onto the template rows: Marketing → "SG&A", Technology & development → "R&D", Operations & support + G&A → "Other OpEx". "SG&A at 39.2%" means marketing.',
@@ -44,7 +42,6 @@ window.MEMBERS = {
     oneLine: 'You built the revenue forecast by geography (US and rest of world) for 2026–2030 under base, bull and bear cases.',
     proves: 'We are not bearish on growth: revenue reaches $5.78B by 2030, only 11% below management\'s target. The disagreement with the market is about margins, not sales.',
     mustLand: ['2026 = midpoint of company guidance, $3.14B.', 'US growth fades 18% → 9%; rest of world 40% → 15%.', '$5.78B in 2030 vs management\'s $6.5B.'],
-    talkTrack: null, handoff: null,
     how: [
       '2026 is a bridge to guidance, not a growth guess: full year = midpoint of $3,130–3,150M = $3,140M.',
       'Q4 = $3,140M − nine-month actual $2,251.7M = $888.3M, inside the Q4 guide of $875–895M. It is split US / rest of world at the Q3 mix (73.8% US).',
@@ -68,7 +65,6 @@ window.MEMBERS = {
     oneLine: 'You turned revenue into cash flow: cost ratios, taxes, D&A, CAPEX, working capital, debt and interest, ending in FCFE for each year.',
     proves: 'Marketing held at 39.2% of revenue is the thesis as a number. With it, EBITDA margin only reaches 9.2% by 2030 and shareholder cash flow is negative in four of five years.',
     mustLand: ['Marketing returns to 39.2% and stays there.', 'EBITDA margin −9.2% (2026) → 9.2% (2030).', 'FCFE negative in four of five years: losses and CAPEX first, then debt repayment.'],
-    talkTrack: null, handoff: null,
     how: [
       'Cost ratios: 2026 = actual nine-month 2026 ratios; 2027 = halfway between 2025 and 2026; 2028–2030 = 2025 ratios (the last clean year).',
       'One exception: other operating costs fall one percentage point a year from 2028 (22.8%, 21.8%, 20.8%) as credit for scale.',
@@ -93,7 +89,6 @@ window.MEMBERS = {
     oneLine: 'You set the discount rate with CAPM and turned the FCFE forecast into a share price: discounting, two terminal values, the cash add-back and the per-share target.',
     proves: 'Discounted at a 16.1% required return, the equity is worth $11.72 a share. Today\'s $17.55 is roughly what you get only if HIMS still trades on today\'s peer multiple in 2030.',
     mustLand: ['Cost of equity 16.1% = 5.10% + 2.50 × 4.41%.', 'Terminal value = average of Gordon growth (2.5%) and a 16.09× exit multiple.', 'Equity value $2,746M ÷ 234.4M shares = $11.72, 33.2% below $17.55.'],
-    talkTrack: null, handoff: null,
     how: [
       'Cost of equity by CAPM: 5.10% + 2.50 × 4.41% = 16.125%. FCFE belongs to shareholders, so it is discounted at the cost of equity, not WACC.',
       'Each year\'s FCFE is discounted at year end: 2026 is period 1, 2030 is period 5. PV of the five years = −$668.7M.',
@@ -118,7 +113,6 @@ window.MEMBERS = {
     oneLine: 'You built the peer comparison (five companies, three multiples, the football field) and the sensitivity grids, stress tests and scenarios.',
     proves: 'On sales HIMS is priced like its peers; on profit it is 72% more expensive, so the market is assuming margins expand. And no sensitivity or stress test gets back to $17.55; only the full bull case does.',
     mustLand: ['HIMS 21.72× EV/EBITDA vs peer median 12.62×: a 72.2% premium.', 'Sensitivity grids range $10.06–$13.54: the SELL never flips.', 'Bear $4.14, base $11.72, bull $25.91.'],
-    talkTrack: null, handoff: null,
     how: [
       'Five peers, each sharing one feature with HIMS: LifeMD, Teladoc, Hinge Health, Omada Health, GoodRx.',
       'Market cap = price at the 17 Nov 2026 close × shares. EV = market cap + debt + other claims − cash. LTM = FY2025 + 9M 2026 − 9M 2025.',

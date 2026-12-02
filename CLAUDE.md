@@ -51,8 +51,7 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
 - Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
   Not published.
-- Placeholders on the site until the team supplies them: talk-track beats and hand-off lines (`talkTrack`, `handoff` in
-  `docs/data/members.js`), seconds per speaker, and the presentation slot.
+- Site copy is kept minimal on request: no talk-track or hand-off sections, no explanatory notes or footer.
 - The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
 - Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
   published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes

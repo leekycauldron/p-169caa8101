@@ -10,7 +10,7 @@
 <body data-page="whatif">
 <main>
   <h1>What-if calculator</h1>
-  <p class="lede">Graders ask "how would your conclusion change if X were different?". Move one input, watch the price, and learn which assumptions matter. This is a copy of our FCFE model.</p>
+  <p class="lede">Move one input and see what happens to the price.</p>
 
   <div class="panel result" aria-live="polite">
     <div class="row" style="justify-content:space-between">
@@ -32,9 +32,7 @@
   <h2>From cash flow to price</h2>
   <div class="scroll"><table id="bridge" class="kv"></table></div>
 
-  <h2>Model check</h2>
-  <p class="note">The calculator must reproduce the six prices published in the workbook before any what-if can be trusted.</p>
-  <div class="panel" id="tests"></div>
+  <details class="note" id="tests" style="margin-top:1.5rem"><summary id="testSummary"></summary></details>
 </main>
 <script src="assets/site.js"></script>
 <script src="assets/model.js"></script>
@@ -132,7 +130,8 @@
   }
 
   var tests = Model.selfTest(), ok = tests.every(function (t) { return t.pass; });
-  $('tests').appendChild(el('p', { class: ok ? 'test-pass' : 'test-fail', id: 'testSummary', text: ok ? 'All ' + tests.length + ' checks pass.' : 'CHECK FAILED: do not use this calculator until it is fixed.' }));
+  $('testSummary').textContent = ok ? 'Model check: matches all ' + tests.length + ' workbook prices.' : 'MODEL CHECK FAILED: do not use this calculator until it is fixed.';
+  $('testSummary').className = ok ? 'test-pass' : 'test-fail';
   $('tests').appendChild(el('ul', { class: 'plain num' }, tests.map(function (t) {
     return el('li', { class: t.pass ? null : 'test-fail', text: (t.pass ? '✓ ' : '✗ ') + t.name + ': ' + money(t.got) + ' (workbook ' + money(t.expected) + ')' });
   })));

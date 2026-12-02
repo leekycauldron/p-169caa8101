@@ -10,6 +10,7 @@
 <body data-page="member">
 <main id="main"></main>
 <script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
 <script src="data/qa.js"></script>
 <script src="data/glossary.js"></script>
 <script src="data/members.js"></script>
@@ -23,7 +24,7 @@
 
   if (!w) {
     main.appendChild(el('h1', { text: 'Member pages' }));
-        var g = el('div', { class: 'grid' });
+    var g = el('div', { class: 'grid' });
     P.ORDER.forEach(function (k) {
       g.appendChild(el('a', { class: 'panel', href: 'member.html?who=' + k, style: 'text-decoration:none;color:inherit;margin:0' }, [
         el('h3', { text: MEMBERS[k].name }), el('div', { class: 'note', text: MEMBERS[k].part })
@@ -39,47 +40,48 @@
 
   main.appendChild(el('div', { class: 'row', style: 'justify-content:space-between' }, [
     el('h1', { text: M.name + ': ' + M.part }),
-    P.who() === w ? el('span', { class: 'tag', text: 'This is you' }) :
-      el('button', { class: 'small', text: 'This is me', onclick: function () { P.setWho(w); location.reload(); } })
+    P.who() === w ? null : el('button', { class: 'small', text: 'This is me', onclick: function () { P.setWho(w); location.reload(); } })
   ]));
-  main.appendChild(el('div', { class: 'row noprint' }, P.ORDER.map(function (k) {
-    return el('a', { class: 'chip', href: 'member.html?who=' + k, 'aria-pressed': String(k === w), style: 'text-decoration:none;display:inline-flex;align-items:center', text: P.NAMES[k] });
+
+  // where this part sits in the whole analysis
+  main.appendChild(el('ol', { class: 'flow pipeline', 'aria-label': 'The five steps of the analysis' }, PIPELINE.map(function (s, i) {
+    return el('li', { class: s.who === w ? 'on' : null }, el('a', { href: 'member.html?who=' + s.who, 'aria-current': s.who === w ? 'step' : null }, [
+      el('span', { class: 'n', text: String(i + 1) }), el('b', { text: s.step }), el('span', { text: s.sub }), el('span', { class: 'who-name', text: P.NAMES[s.who] })
+    ]));
   })));
 
-  h2('Your part in one sentence');
-  main.appendChild(el('div', { class: 'panel' }, [el('p', { text: M.oneLine }), el('p', {}, [el('span', { class: 'lab', text: 'What it proves' }), M.proves])]));
+  main.appendChild(el('div', { class: 'panel' }, [
+    el('p', { class: 'big' }, P.say(M.plain)),
+    el('p', {}, [el('span', { class: 'lab', text: 'Why it matters' })].concat(P.say(M.why)))
+  ]));
 
-  h2('Your slides');
-  var sl = el('div', { class: 'panel' });
-  M.slides.forEach(function (n) {
-    var d = DECK[n - 1], from = (d.owner || []).filter(function (o) { return o !== w; }).map(function (o) { return P.NAMES[o]; });
-    var next = DECK[n], hand = next ? (next.speaker === w ? 'you continue with slide ' + (n + 1) : 'hand off to ' + P.NAMES[next.speaker] + ' (slide ' + (n + 1) + ': ' + next.title + ')') : 'end of the pitch';
-    sl.appendChild(el('p', {}, [el('b', { text: 'Slide ' + n + ': ' + d.title }), ' — ' + d.content + '. ',
-      el('span', { class: 'note', text: (from.length ? 'Rests on ' + from.join(' and ') + '\'s model work. ' : '') + 'Then ' + hand + '.' })]));
-  });
-  var others = DECK.filter(function (d) { return d.speaker !== w && (d.owner || []).indexOf(w) >= 0; });
-  if (others.length) sl.appendChild(el('p', { class: 'note', text: 'Your model work also appears on ' + others.map(function (d) { return 'slide ' + d.n + ' (' + P.NAMES[d.speaker] + ')'; }).join(' and ') + '' }));
-  sl.appendChild(el('p', {}, el('span', { class: 'lab', text: 'What must land from your model part' })));
-  sl.appendChild(el('ul', { class: 'plain' }, M.mustLand.map(function (t) { return el('li', { text: t }); })));
-  main.appendChild(sl);
+  h2('The picture');
+  main.appendChild(el('div', { class: 'charts' }, M.charts.map(function (c) { return Charts.render(c); })));
 
   h2('How it works');
-  main.appendChild(el('div', { class: 'panel' }, el('ol', { class: 'steps' }, M.how.map(function (t) { return el('li', { text: t }); }))));
-
-  h2('Concepts you need');
-  main.appendChild(el('div', { class: 'grid' }, M.concepts.map(function (id) {
-    var c = CONCEPTS[id];
-    return el('div', { class: 'panel', style: 'margin:0' }, [
-      el('h3', { text: c.term }), el('p', { text: c.def }),
-      el('p', { class: 'note' }, [el('span', { class: 'lab', text: 'Here' }), c.why]),
-      el('p', { class: 'note' }, [el('span', { class: 'lab', text: 'Lecture' }), c.ref])
-    ]);
+  main.appendChild(el('ol', { class: 'flow' }, M.flow.map(function (s, i) {
+    return el('li', {}, el('div', {}, [el('span', { class: 'n', text: String(i + 1) }), el('b', { text: s[0] }), el('span', {}, P.say(s[1]))]));
   })));
 
-  h2('Numbers to know cold');
-  var hideBtn = el('button', { class: 'small', text: 'Hide values (tap to reveal)', 'aria-pressed': 'false', onclick: function () {
+  h2('Say this');
+  main.appendChild(el('div', { class: 'panel' }, el('ul', { class: 'plain' }, M.say.map(function (t) { return el('li', {}, P.say(t)); }))));
+
+  h2('Your slides');
+  main.appendChild(el('div', { class: 'scroll' }, el('table', { class: 'kv' }, [
+    el('thead', {}, el('tr', {}, ['Slide', 'What is on it', 'Then'].map(function (c) { return el('th', { scope: 'col', text: c }); }))),
+    el('tbody', {}, M.slides.map(function (n) {
+      var d = DECK[n - 1], next = DECK[n];
+      return el('tr', {}, [
+        el('td', { class: 'wrap' }, el('b', { text: n + '. ' + d.title })), el('td', { class: 'wrap', text: d.content }),
+        el('td', { class: 'wrap', text: !next ? 'End' : next.speaker === w ? 'You continue' : '→ ' + P.NAMES[next.speaker] })
+      ]);
+    }))
+  ])));
+
+  h2('Numbers to know');
+  var hideBtn = el('button', { class: 'small', text: 'Hide values', 'aria-pressed': 'false', onclick: function () {
     var on = nums.classList.toggle('hide-values');
-    hideBtn.setAttribute('aria-pressed', String(on)); hideBtn.textContent = on ? 'Show all values' : 'Hide values (tap to reveal)';
+    hideBtn.setAttribute('aria-pressed', String(on)); hideBtn.textContent = on ? 'Show values' : 'Hide values';
     nums.querySelectorAll('.hv').forEach(function (n) { n.classList.remove('shown'); });
   } });
   main.appendChild(el('div', { class: 'row noprint' }, hideBtn));
@@ -90,21 +92,27 @@
   });
   main.appendChild(nums);
 
-  h2('Questions on your part');
+  h2('Words you need');
+  main.appendChild(el('div', { class: 'scroll' }, el('table', { class: 'kv' }, [
+    el('thead', {}, el('tr', {}, ['Term', 'Plain English', 'In our model'].map(function (c) { return el('th', { scope: 'col', text: c }); }))),
+    el('tbody', {}, M.concepts.map(function (id) {
+      var c = CONCEPTS[id];
+      return el('tr', {}, [el('td', { class: 'wrap' }, el('b', { text: c.term })), el('td', { class: 'wrap', text: c.def }), el('td', { class: 'wrap', text: c.why })]);
+    }))
+  ])));
+
+  h2('Questions');
   var own = QA.filter(function (c) { return M.sections.indexOf(c.section) >= 0; });
   var rank = { curveball: 0, core: 1, followup: 2 };
   own.sort(function (a, b) { return (b.weak.length ? 1 : 0) - (a.weak.length ? 1 : 0) || rank[a.level] - rank[b.level]; });
-  if (window.WEAKPOINTS) {
-    var wp = WEAKPOINTS.filter(function (x) { return M.sections.indexOf(x.section) >= 0; });
-    if (wp.length) main.appendChild(el('p', {}, [el('span', { class: 'lab', text: 'Hard questions on your part' })].concat(
-      wp.map(function (x) { return el('a', { class: 'tag', href: 'hard.html#' + x.id, text: x.id + ' ' + x.title }); }))));
-  }
-  own.forEach(function (c) { main.appendChild(P.qaCard(c)); });
-
-  h2('Your cross-training set');
   var cross = QA.filter(function (c) { return c.level === 'core' && M.sections.indexOf(c.section) < 0; });
-  main.appendChild(el('p', { class: 'note' }, [cross.length + ' core questions from the other sections. ', el('a', { href: 'qa.html?mode=drill&notmine=1', text: 'Drill them' }), '.']));
-  cross.forEach(function (c) { main.appendChild(P.qaCard(c)); });
+  function fold(title, cards, open) {
+    var d = el('details', { class: 'fold', open: open }, el('summary', {}, [el('b', { text: title }), ' ', el('span', { class: 'note', text: cards.length + ' cards' })]));
+    cards.forEach(function (c) { d.appendChild(P.qaCard(c)); });
+    main.appendChild(d);
+  }
+  fold('On your part', own, true);
+  fold('On everyone else\'s parts (core)', cross, false);
 })();
 </script>
 </body>

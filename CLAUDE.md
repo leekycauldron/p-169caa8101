@@ -30,12 +30,15 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
   the workbook unless a reference file is missing something.
 - Website spec: `reference/website-proposal.md`.
 - `docs/` — the site. Plain HTML/CSS/vanilla JS, no build step; opens from `file://`. Pages: `index`, `member.html?who=<name>`,
-  `qa` (browse + drill), `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`);
+  `qa` (browse + drill), `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`, `charts.js`);
   content in `docs/data/*.js` as `window.X = …` objects.
 - `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
 - `docs/assets/model.js` is the JS port of `reference/model_replica.py`; `node tools/test-model.js` checks the six prices.
 - Terms in `docs/data/glossary.js` (plus the aliases in each entry's 4th element) are auto-underlined in answers with a
   hover/tap definition; to explain a new word, add a glossary entry.
+- Member pages are visual-first for a stand-in with no course background: five-step pipeline strip, plain-English
+  sentence, charts, step flow, tables. Charts are configs in `docs/data/members.js` rendered by `docs/assets/charts.js`
+  (inline SVG, no library). Keep text short.
 - Local preview: `.claude/launch.json` config `prep-site` (python http.server on `docs/`).
 
 ## Working rules for this project

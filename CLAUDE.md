@@ -30,7 +30,7 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
   the workbook unless a reference file is missing something.
 - Website spec: `reference/website-proposal.md`.
 - `docs/` — the site. Plain HTML/CSS/vanilla JS, no build step; opens from `file://`. Pages: `index`, `member.html?who=<name>`,
-  `qa`, `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`);
+  `qa` (browse + drill), `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`);
   content in `docs/data/*.js` as `window.X = …` objects.
 - `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
 - `docs/assets/model.js` is the JS port of `reference/model_replica.py`; `node tools/test-model.js` checks the six prices.
@@ -51,7 +51,7 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
 - Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
   Not published.
-- Site copy is kept minimal on request: no talk-track or hand-off sections, no explanatory notes or footer.
+- Site copy is kept minimal on request: no talk-track, hand-off or team-rehearsal sections, no explanatory notes or footer.
 - The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
 - Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
   published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes

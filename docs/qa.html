@@ -35,19 +35,6 @@
     </div>
   </section>
 
-  <section id="rehearse" hidden>
-    <div class="stage">
-      <div class="row" style="justify-content:space-between">
-        <span class="clock" id="rClock">7:00</span>
-        <span class="row"><button id="rStart" class="primary">Start 7:00</button><button id="rReset" class="small">Reset</button></span>
-      </div>
-      <p class="note">Each draw names who answers.</p>
-      <div class="chips" id="rWho" aria-label="Members present"></div>
-      <div id="rCard"></div>
-      <div class="row"><button id="rDraw" class="primary">Draw a question</button><button id="rReveal" hidden>Show answer</button></div>
-      <p class="note num" id="rTally"></p>
-    </div>
-  </section>
 </main>
 <script src="assets/site.js"></script>
 <script src="data/qa.js"></script>
@@ -98,7 +85,7 @@
   });
 
   // ---------- modes ----------
-  var MODES = { browse: 'Browse', drill: 'Drill', rehearse: 'Team rehearsal' };
+  var MODES = { browse: 'Browse', drill: 'Drill' };
   if (!MODES[st.mode]) st.mode = 'browse';
   Object.keys(MODES).forEach(function (m) {
     $('modes').appendChild(el('button', { class: 'chip', role: 'tab', 'aria-pressed': String(st.mode === m), text: MODES[m], onclick: function () {
@@ -114,13 +101,12 @@
     var note = $('whoNote');
     note.hidden = !(st.notmine && !me);
     if (!note.hidden) { note.textContent = ''; note.appendChild(document.createTextNode('"Not my part" needs your name: ')); note.appendChild(el('a', { href: 'index.html', text: 'pick it on Home' })); note.appendChild(document.createTextNode('.')); }
-    ['browse', 'drill', 'rehearse'].forEach(function (m) { $(m).hidden = st.mode !== m; });
+    ['browse', 'drill'].forEach(function (m) { $(m).hidden = st.mode !== m; });
     if (st.mode === 'browse') {
       var host = $('browse'); host.textContent = '';
       if (!list.length) host.appendChild(el('p', { class: 'note', text: 'No cards match. Clear a filter or change the search.' }));
       list.forEach(function (c) { host.appendChild(P.qaCard(c)); });
-    } else if (st.mode === 'drill') drillStats();
-    else tally();
+    } else drillStats();
   }
 
   // ---------- drill ----------
@@ -177,66 +163,10 @@
   }
   function drillReveal() { tickStop(); $('dAns').appendChild(answerBlock(dCur)); drillButtons('revealed'); }
 
-  // ---------- team rehearsal ----------
-  var R = { left: 420, timer: null, counts: {}, lastOwn: {}, last: null, present: {}, used: {}, cur: null };
-  P.ORDER.forEach(function (w) {
-    R.counts[w] = 0; R.present[w] = true;
-    var b = el('button', { class: 'chip', 'aria-pressed': 'true', text: P.NAMES[w], onclick: function () {
-      R.present[w] = !R.present[w]; b.setAttribute('aria-pressed', String(R.present[w])); tally();
-    } });
-    $('rWho').appendChild(b);
-  });
-  function rClock() { var c = $('rClock'); c.textContent = P.fmtClock(R.left); c.className = 'clock' + (R.left <= 30 ? ' low' : ''); }
-  function rStop() { if (R.timer) { clearInterval(R.timer); R.timer = null; } $('rStart').textContent = R.left > 0 && R.left < 420 ? 'Resume' : 'Start 7:00'; }
-  $('rStart').addEventListener('click', function () {
-    if (R.timer) { rStop(); return; }
-    if (R.left <= 0) R.left = 420;
-    this.textContent = 'Pause';
-    R.timer = setInterval(function () { R.left--; rClock(); if (R.left <= 0) { rStop(); $('rStart').textContent = 'Time. Restart'; } }, 1000);
-  });
-  $('rReset').addEventListener('click', function () {
-    rStop(); R.left = 420; rClock(); $('rStart').textContent = 'Start 7:00';
-    P.ORDER.forEach(function (w) { R.counts[w] = 0; R.lastOwn[w] = false; }); R.last = null; R.used = {}; R.cur = null;
-    $('rCard').textContent = ''; $('rReveal').hidden = true; tally();
-  });
-  function pickMember(card) {
-    var here = P.ORDER.filter(function (w) { return R.present[w]; });
-    if (!here.length) return null;
-    var min = Math.min.apply(null, here.map(function (w) { return R.counts[w]; }));
-    var cand = here.filter(function (w) { return R.counts[w] === min; });           // everyone gets one before anyone gets two
-    cand = cand.filter(function (w) { return !(P.OWNER[card.section] === w && R.lastOwn[w]); });
-    if (!cand.length) return null;                                                   // caller draws a different card
-    var notSame = cand.filter(function (w) { return w !== R.last; });
-    if (notSame.length) cand = notSame;
-    return cand[Math.floor(Math.random() * cand.length)];
-  }
-  $('rDraw').addEventListener('click', function () {
-    var list = pool().filter(function (c) { return !R.used[c.id]; });
-    if (!list.length) { R.used = {}; list = pool(); }
-    var host = $('rCard'); host.textContent = '';
-    if (!list.length) { host.appendChild(el('p', { class: 'note', text: 'No cards in the filtered set.' })); return; }
-    if (!P.ORDER.some(function (k) { return R.present[k]; })) { host.appendChild(el('p', { class: 'note', text: 'Select at least one member.' })); return; }
-    var order = P.shuffle(list), card = null, w = null;
-    for (var i = 0; i < order.length && !w; i++) { card = order[i]; w = pickMember(card); }
-    if (!w) {   // every remaining card would give someone their own section twice running: allow it rather than stall
-      card = order[0]; R.lastOwn = {}; w = pickMember(card);
-    }
-    R.used[card.id] = true; R.cur = card; R.counts[w]++; R.lastOwn[w] = P.OWNER[card.section] === w; R.last = w;
-    host.appendChild(el('p', { class: 'picked', text: P.NAMES[w] + (R.lastOwn[w] ? ' (own section)' : '') }));
-    host.appendChild(el('div', {}, [el('span', { class: 'tag', text: card.id }), el('span', { class: 'tag', text: P.SECTIONS[card.section] }), el('span', { class: 'tag ' + card.level, text: P.LEVELS[card.level] })]));
-    host.appendChild(el('p', { class: 'bigq', text: card.q }));
-    host.appendChild(el('div', { id: 'rAns' }));
-    $('rReveal').hidden = false; tally();
-  });
-  $('rReveal').addEventListener('click', function () { if (R.cur) { $('rAns').textContent = ''; $('rAns').appendChild(answerBlock(R.cur)); this.hidden = true; } });
-  function tally() {
-    $('rTally').textContent = 'Questions so far: ' + P.ORDER.filter(function (w) { return R.present[w]; }).map(function (w) { return P.NAMES[w] + ' ' + R.counts[w]; }).join(' · ');
-  }
-
   // reflect URL-provided section filter on its chip
   document.querySelectorAll('#secs .chip').forEach(function (b) { if (st.secs[b.dataset.key]) b.setAttribute('aria-pressed', 'true'); });
   render();
-  window.__qa = { pool: pool, pickMember: pickMember, R: R, st: st };
+  
 })();
 </script>
 </body>

@@ -112,6 +112,11 @@ ul.plain li { margin: .25rem 0; }
 .flow span .term { color: inherit; }
 .pipeline > li.on > a { border: 2px solid var(--accent); background: var(--soft); }
 .pipeline .who-name { font-size: .75rem; font-weight: 600; color: var(--accent); margin-top: auto; }
+.ideas { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); }
+.idea { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem .9rem; min-width: 0; }
+.idea h3 { font-size: 1rem; }
+.idea p { margin: .35rem 0; font-size: .95rem; }
+.idea .eg { background: var(--soft); border-radius: 8px; padding: .45rem .6rem; font-size: .9rem; }
 .charts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); }
 .chart { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem .8rem .5rem; min-width: 0; }
 .chart h3 { font-size: .98rem; line-height: 1.3; }

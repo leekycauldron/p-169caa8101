@@ -36,7 +36,6 @@ window.MEMBERS = {
       { type: 'bars', title: 'Debt went from almost nothing to $1.2B in 2025', sub: 'Total debt, $M', fmt: 'int', labels: ['2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Debt', values: [49.0, 6.6, 16.1, 9.5, 1219.4] }] }
     ],
     say: ['Revenue $272M → $2.35B, but growth is slowing: 94% → 59%.', 'Gross margin 82% (2023) → 73.8% (2025) → about 62% in 2026.', 'Marketing is still 39.2% of revenue.'],
-    concepts: ['cashnotearnings', 'ratios', 'ltm'],
     numbers: [
       ['Revenue 2021 → 2025', '$271.9M → $2,347.6M'], ['Gross margin 2023 / 2025 / 9M 2026', '82.0% / 73.8% / 61.6%'],
       ['Marketing % of revenue 2025', '39.2%'], ['Operating income 2025', '$105.6M'], ['Operating income 9M 2026', '−$241.7M'],
@@ -54,7 +53,6 @@ window.MEMBERS = {
       { type: 'bars', title: 'Our base case is 11% below management\'s target', sub: '2030 revenue, $M', fmt: 'int', hi: [1], labels: ['Bear', 'Base', 'Bull', 'Management\ntarget'], series: [{ name: '2030 revenue', values: [4189.9, 5779.4, 7139.1, 6500] }] }
     ],
     say: ['2026 is the midpoint of company guidance: $3.14B.', 'US growth fades 18% → 9%; rest of world 40% → 15%.', '$5.78B in 2030 vs management\'s $6.5B.'],
-    concepts: ['growthest', 'overforecast', 'gcap'],
     numbers: [
       ['2026E revenue (guidance midpoint)', '$3,140M'], ['Company guidance FY2026', '$3,130–3,150M'],
       ['US growth 2027 → 2030', '18 / 15 / 12 / 9%'], ['Rest-of-world growth 2027 → 2030', '40 / 30 / 20 / 15%'],
@@ -73,7 +71,6 @@ window.MEMBERS = {
       { type: 'bars', title: 'The business makes cash from 2028, but debt repayment takes it', sub: '$M a year', fmt: 'int', labels: ['2026E', '2027E', '2028E', '2029E', '2030E'], series: [{ name: 'Cash the business makes (unlevered FCF)', values: [-344.0, -168.7, 104.4, 121.7, 110.4] }, { name: 'Cash left for shareholders (FCFE)', values: [-373.5, -198.2, 26.0, -89.5, -353.7] }] }
     ],
     say: ['Marketing returns to 39.2% of revenue and stays there.', 'EBITDA margin goes from −9.2% (2026) to 9.2% (2030).', 'FCFE is negative in four of five years: losses and CAPEX first, then debt repayment.'],
-    concepts: ['fcff', 'fcfe', 'cashnotearnings', 'fcfechoice'],
     numbers: [
       ['Marketing % 2026 / 2027 / 2028+', '32.5% / 35.8% / 39.2%'], ['EBITDA margin 2026 → 2030', '−9.2% → 9.2%'],
       ['2030E EBITDA', '$530.8M'], ['Tax rate', '21%'],
@@ -92,7 +89,6 @@ window.MEMBERS = {
       { type: 'bars', title: 'The market price matches only the optimistic method', sub: 'Share price by terminal-value method', fmt: 'usd', hi: [1], ref: { value: 17.55, label: 'Market price $17.55' }, labels: ['Gordon growth\nonly', 'Our 50/50\naverage', 'Exit multiple\nonly'], series: [{ name: 'Price', values: [5.56, 11.72, 17.87] }] }
     ],
     say: ['Cost of equity 16.1% = 5.10% + 2.50 × 4.41%.', 'Terminal value = average of Gordon growth (2.5%) and a 16.09× exit multiple.', 'Equity $2,746M ÷ 234.4M shares = $11.72, 33.2% below $17.55.'],
-    concepts: ['capm', 'beta', 'gordon', 'tvmethods', 'addcash'],
     numbers: [
       ['Cost of equity', '16.125%'], ['Terminal growth', '2.5%'], ['Exit multiple', '16.09×'],
       ['PV of FCFE 2026–2030', '−$668.7M'], ['PV of terminal value', '$2,702.6M'], ['Cash and investments added', '$712.2M'],
@@ -110,7 +106,6 @@ window.MEMBERS = {
       { type: 'ranges', title: 'Football field: every method on one chart', sub: 'Implied share price by method', fmt: 'usd', refs: [{ value: 11.72, label: 'Target', side: 'left' }, { value: 17.55, label: 'Price', side: 'right' }], rows: [{ label: 'EV / Revenue', lo: 2.48, hi: 17.22 }, { label: 'EV / EBITDA', lo: 0.33, hi: 20.12 }, { label: 'Price / Sales', lo: 7.67, hi: 32.09 }, { label: 'DCF scenarios', lo: 4.14, hi: 25.91 }, { label: 'DCF sensitivity', lo: 10.06, hi: 13.54 }, { label: '52-week range', lo: 13.74, hi: 40.99 }] }
     ],
     say: ['HIMS trades at 21.72× EV/EBITDA vs a peer median of 12.62×: a 72.2% premium.', 'The sensitivity grids range $10.06–$13.54: the SELL never flips.', 'Bear $4.14, base $11.72, bull $25.91.'],
-    concepts: ['multiples', 'evvsequity', 'peers', 'premium', 'football'],
     numbers: [
       ['HIMS EV/EBITDA vs peer median', '21.72× vs 12.62×'], ['EV/EBITDA premium', '72.2%'],
       ['Implied price at median: EV/Rev, EV/EBITDA, P/S', '$15.59 / $7.71 / $18.45'], ['Bear / base / bull', '$4.14 / $11.72 / $25.91'],

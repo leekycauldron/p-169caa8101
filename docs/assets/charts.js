@@ -9,7 +9,11 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
-  function H(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function H(tag, cls, text) {
+    var n = document.createElement(tag); if (cls) n.className = cls;
+    if (text) { if (window.Prep && Prep.say) Prep.say(text).forEach(function (c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); }); else n.textContent = text; }
+    return n;
+  }
   function neg(s) { return s.replace('-', '−'); }
   var FMT = {
     int: function (v) { return neg(Math.round(v).toLocaleString('en-US')); },

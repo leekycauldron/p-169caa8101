@@ -14,7 +14,7 @@
 <script src="data/qa.js"></script>
 <script src="data/glossary.js"></script>
 <script src="data/members.js"></script>
-<script src="data/concepts.js"></script>
+<script src="data/ideas.js"></script>
 <script src="data/weakpoints.js"></script>
 <script>
 (function () {
@@ -55,12 +55,26 @@
     el('p', {}, [el('span', { class: 'lab', text: 'Why it matters' })].concat(P.say(M.why)))
   ]));
 
+  h2('The basics in four steps');
+  main.appendChild(el('ol', { class: 'flow' }, BASICS.map(function (s, i) {
+    return el('li', {}, el('div', {}, [el('span', { class: 'n', text: String(i + 1) }), el('b', { text: s[0] }), el('span', {}, P.say(s[1]))]));
+  })));
+
+  h2('The ideas behind your part');
+  main.appendChild(el('div', { class: 'ideas' }, IDEAS[w].map(function (d) {
+    return el('div', { class: 'idea' }, [
+      el('h3', { text: d.q }), el('p', {}, P.say(d.a)),
+      el('p', { class: 'eg' }, [el('span', { class: 'lab', text: 'Example' })].concat(P.say(d.eg))),
+      d.ref ? el('p', { class: 'note', text: 'Lecture: ' + d.ref }) : null
+    ]);
+  })));
+
   h2('The picture');
   main.appendChild(el('div', { class: 'charts' }, M.charts.map(function (c) { return Charts.render(c); })));
 
   h2('How it works');
   main.appendChild(el('ol', { class: 'flow' }, M.flow.map(function (s, i) {
-    return el('li', {}, el('div', {}, [el('span', { class: 'n', text: String(i + 1) }), el('b', { text: s[0] }), el('span', {}, P.say(s[1]))]));
+    return el('li', {}, el('div', {}, [el('span', { class: 'n', text: String(i + 1) }), el('b', {}, P.say(s[0])), el('span', {}, P.say(s[1]))]));
   })));
 
   h2('Say this');
@@ -72,7 +86,7 @@
     el('tbody', {}, M.slides.map(function (n) {
       var d = DECK[n - 1], next = DECK[n];
       return el('tr', {}, [
-        el('td', { class: 'wrap' }, el('b', { text: n + '. ' + d.title })), el('td', { class: 'wrap', text: d.content }),
+        el('td', { class: 'wrap' }, el('b', { text: n + '. ' + d.title })), el('td', { class: 'wrap' }, P.say(d.content)),
         el('td', { class: 'wrap', text: !next ? 'End' : next.speaker === w ? 'You continue' : '→ ' + P.NAMES[next.speaker] })
       ]);
     }))
@@ -88,18 +102,9 @@
   var nums = el('div', { class: 'grid' });
   M.numbers.forEach(function (n) {
     var v = el('span', { class: 'v hv', text: n[1] });
-    nums.appendChild(el('button', { class: 'reveal', onclick: function () { v.classList.toggle('shown'); } }, [el('span', { text: n[0] }), v]));
+    nums.appendChild(el('button', { class: 'reveal', onclick: function () { v.classList.toggle('shown'); } }, [el('span', {}, P.say(n[0])), v]));
   });
   main.appendChild(nums);
-
-  h2('Words you need');
-  main.appendChild(el('div', { class: 'scroll' }, el('table', { class: 'kv' }, [
-    el('thead', {}, el('tr', {}, ['Term', 'Plain English', 'In our model'].map(function (c) { return el('th', { scope: 'col', text: c }); }))),
-    el('tbody', {}, M.concepts.map(function (id) {
-      var c = CONCEPTS[id];
-      return el('tr', {}, [el('td', { class: 'wrap' }, el('b', { text: c.term })), el('td', { class: 'wrap', text: c.def }), el('td', { class: 'wrap', text: c.why })]);
-    }))
-  ])));
 
   h2('Questions');
   var own = QA.filter(function (c) { return M.sections.indexOf(c.section) >= 0; });

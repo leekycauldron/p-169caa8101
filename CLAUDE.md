@@ -37,7 +37,8 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Terms in `docs/data/glossary.js` (plus the aliases in each entry's 4th element) are auto-underlined in answers with a
   hover/tap definition; to explain a new word, add a glossary entry.
 - Member pages are visual-first for a stand-in with no course background: five-step pipeline strip, plain-English
-  sentence, charts, step flow, tables. Charts are configs in `docs/data/members.js` rendered by `docs/assets/charts.js`
+  sentence, four shared basics, from-zero idea cards (`docs/data/ideas.js`, paraphrased from the lectures with slide
+  refs), charts, step flow, tables. Charts are configs in `docs/data/members.js` rendered by `docs/assets/charts.js`
   (inline SVG, no library). Keep text short.
 - Local preview: `.claude/launch.json` config `prep-site` (python http.server on `docs/`).
 

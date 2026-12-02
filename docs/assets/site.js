@@ -47,7 +47,7 @@
     var out = [], re = /\bW(\d+)\b/g, last = 0, m;
     while ((m = re.exec(text))) {
       if (m.index > last) out.push(text.slice(last, m.index));
-      out.push(el('a', { href: 'hard.html#W' + m[1], text: 'W' + m[1] }));
+      out.push(el('a', { href: '#hard/W' + m[1], text: 'W' + m[1] }));
       last = m.index + m[0].length;
     }
     if (last < text.length) out.push(text.slice(last));
@@ -169,39 +169,16 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function fmtClock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
-  function chrome() {
-    var theme = store.get('theme', null);
-    if (!theme) theme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    var page = document.body.getAttribute('data-page');
-    var w = who();
-    var links = [
-      ['home', 'index.html', 'Home'],
-      ['member', 'member.html' + (w ? '?who=' + w : ''), w ? 'My page' : 'Members'],
-      ['qa', 'qa.html', 'Q&A'], ['hard', 'hard.html', 'Hard questions'], ['numbers', 'numbers.html', 'Numbers'],
-      ['whatif', 'whatif.html', 'What-if'], ['glossary', 'glossary.html', 'Glossary']
-    ];
-    var header = el('header', { class: 'top' }, el('div', { class: 'top-in' }, [
-      el('a', { class: 'brand', href: 'index.html', text: 'HIMS prep' }),
-      el('nav', { class: 'nav', 'aria-label': 'Site' }, links.map(function (l) {
-        return el('a', { href: l[1], class: l[0] === page ? 'on' : null, 'aria-current': l[0] === page ? 'page' : null, text: l[2] });
-      })),
-      w ? el('span', { class: 'who', text: NAMES[w] }) : null,
-      el('button', {
-        class: 'ghost', 'aria-label': 'Switch light or dark theme', text: '◐',
-        onclick: function () {
-          var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', t); store.set('theme', t);
-        }
-      })
-    ]));
-    document.body.insertBefore(header, document.body.firstChild);
+  function theme() {
+    var t = store.get('theme', null);
+    if (!t) t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
   }
 
   window.Prep = {
     store: store, el: el, SECTIONS: SECTIONS, LEVELS: LEVELS, OWNER: OWNER, NAMES: NAMES, ORDER: ORDER,
     who: who, setWho: setWho, ownSections: ownSections, marks: marks, setMark: setMark,
-    qaCard: qaCard, rich: rich, say: say, refNodes: refNodes, shuffle: shuffle, fmtClock: fmtClock
+    qaCard: qaCard, rich: rich, say: say, hideTip: hideTip, refNodes: refNodes, shuffle: shuffle, fmtClock: fmtClock
   };
-  if (document.body) chrome(); else document.addEventListener('DOMContentLoaded', chrome);
+  theme();
 })();

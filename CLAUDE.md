@@ -29,16 +29,18 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - `reference/` — distilled notes for all of the above. Start at `reference/README.md`; do not re-read the PDFs or
   the workbook unless a reference file is missing something.
 - Website spec: `reference/website-proposal.md`.
-- `docs/` — the site. Plain HTML/CSS/vanilla JS, no build step; opens from `file://`. Pages: `index`, `member.html?who=<name>`,
-  `qa` (browse + drill), `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`, `charts.js`);
-  content in `docs/data/*.js` as `window.X = …` objects.
+- `docs/` — the site: one page (`index.html`), plain HTML/CSS/vanilla JS, no build step, opens from `file://`.
+  Pick a name, then a sidebar switches sections (Start here, ideas, charts, spreadsheet, questions, hard questions,
+  all numbers, what-if, glossary); state is in the URL hash (`#bryson/charts`). Laptop layout is sidebar + content +
+  an always-visible cheat-sheet rail; questions use a list-and-detail view. All section code is in
+  `docs/assets/app.js`; helpers in `site.js`, `charts.js`, `model.js`; content in `docs/data/*.js` as `window.X = …`.
 - `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
 - `docs/data/sheets.js` is generated: workbook excerpts shown on member pages, built by `node tools/build-sheets.js`
   from `reference/raw/xlsx_*.tsv` (ranges, labels and highlights are in the `SPEC` at the top of that script).
 - `docs/assets/model.js` is the JS port of `reference/model_replica.py`; `node tools/test-model.js` checks the six prices.
 - Terms in `docs/data/glossary.js` (plus the aliases in each entry's 4th element) are auto-underlined in answers with a
   hover/tap definition; to explain a new word, add a glossary entry.
-- Member pages are visual-first for a stand-in with no course background: five-step pipeline strip, plain-English
+- The "My part" sections are visual-first for a stand-in with no course background: five-step pipeline strip, plain-English
   sentence, four shared basics, from-zero idea cards (`docs/data/ideas.js`, paraphrased from the lectures with slide
   refs), charts, step flow, tables. Charts are configs in `docs/data/members.js` rendered by `docs/assets/charts.js`
   (inline SVG, no library). Keep text short.
@@ -59,7 +61,8 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
 - Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
   Not published.
-- Site copy is kept minimal on request: no talk-track, hand-off or team-rehearsal sections, no explanatory notes or footer.
+- Site kept minimal on request: one page, no talk-track, hand-off or team-rehearsal sections, no explanatory notes or
+  footer. Use the full width on laptops; avoid long single-column scrolling.
 - The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
 - Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
   published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes

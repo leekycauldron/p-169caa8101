@@ -4,38 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>HIMS pitch prep — Home</title>
+<title>HIMS pitch prep</title>
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body data-page="home">
-<main>
-  <h1>HIMS: SELL at $11.72</h1>
-
-  <h2>The pitch in three sentences</h2>
-  <div class="panel"><ol class="steps" id="three"></ol></div>
-
-  <h2>Six numbers</h2>
-  <div class="grid tight" id="headline"></div>
-
-  <h2>Pick your name</h2>
-  <div class="row" id="pick"></div>
-</main>
+<body>
+<header class="top"><div class="top-in" id="bar"></div></header>
+<div id="app"></div>
 <script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/model.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/qa.js"></script>
 <script src="data/members.js"></script>
+<script src="data/ideas.js"></script>
+<script src="data/sheets.js"></script>
 <script src="data/numbers.js"></script>
-<script>
-(function () {
-  var P = Prep, el = P.el, $ = function (id) { return document.getElementById(id); };
-  PITCH.three.forEach(function (s) { $('three').appendChild(el('li', { text: s })); });
-  HEADLINE.forEach(function (h) { $('headline').appendChild(el('div', { class: 'stat' }, [el('div', { class: 'v', text: h[1] }), el('div', { class: 'l', text: h[0] })])); });
-  var me = P.who();
-  P.ORDER.forEach(function (w) {
-    $('pick').appendChild(el('button', {
-      class: w === me ? 'primary' : null, text: P.NAMES[w],
-      onclick: function () { P.setWho(w); location.href = 'member.html?who=' + w; }
-    }));
-  });
-})();
-</script>
+<script src="data/weakpoints.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

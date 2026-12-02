@@ -117,6 +117,16 @@ ul.plain li { margin: .25rem 0; }
 .idea h3 { font-size: 1rem; }
 .idea p { margin: .35rem 0; font-size: .95rem; }
 .idea .eg { background: var(--soft); border-radius: 8px; padding: .45rem .6rem; font-size: .9rem; }
+.sheet { margin: .8rem 0 1.2rem; }
+.sheet-tab { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; padding: .25rem .7rem; font-size: .8rem; font-weight: 600; color: var(--good); }
+.sheet .scroll { border-radius: 0 var(--radius) var(--radius) var(--radius); }
+.sheet figcaption { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
+table.xl { font-size: .82rem; border-collapse: collapse; }
+table.xl th, table.xl td { border: 1px solid var(--line); padding: .25rem .5rem; }
+table.xl th { background: var(--soft); color: var(--muted); font-weight: 600; text-align: center; position: static; min-width: 2rem; }
+table.xl td:nth-child(2) { text-align: left; white-space: normal; min-width: 11rem; position: sticky; left: 0; background: var(--panel); }
+table.xl tr.xl-head td { font-weight: 700; background: var(--soft); }
+table.xl td.xl-hl { background: color-mix(in srgb, var(--s1) 22%, var(--panel)); font-weight: 700; outline: 2px solid var(--s1); outline-offset: -2px; }
 .charts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); }
 .chart { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem .8rem .5rem; min-width: 0; }
 .chart h3 { font-size: .98rem; line-height: 1.3; }

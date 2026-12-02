@@ -15,6 +15,7 @@
 <script src="data/glossary.js"></script>
 <script src="data/members.js"></script>
 <script src="data/ideas.js"></script>
+<script src="data/sheets.js"></script>
 <script src="data/weakpoints.js"></script>
 <script>
 (function () {
@@ -71,6 +72,23 @@
 
   h2('The picture');
   main.appendChild(el('div', { class: 'charts' }, M.charts.map(function (c) { return Charts.render(c); })));
+
+  h2('Inside the spreadsheet');
+  SHEETS[w].forEach(function (x) {
+    var letters = el('tr', {}, [el('th', {})].concat(x.cols.map(function (c) { return el('th', { text: c }); })));
+    var body = [];
+    if (x.top) body.push(el('tr', { class: 'xl-head' }, [el('th', {})].concat(x.top.map(function (t) { return el('td', { text: t }); }))));
+    x.rows.forEach(function (r) {
+      body.push(el('tr', { class: r.head ? 'xl-head' : null }, [el('th', { text: String(r.n) })].concat(r.cells.map(function (c, i) {
+        return el('td', { class: c.hl ? 'xl-hl' : null }, i === 0 && !r.head ? P.say(c.t) : c.t);
+      }))));
+    });
+    main.appendChild(el('figure', { class: 'sheet' }, [
+      el('div', { class: 'sheet-tab', text: x.sheet }),
+      el('div', { class: 'scroll' }, el('table', { class: 'xl' }, [el('thead', {}, letters), el('tbody', {}, body)])),
+      el('figcaption', {}, P.say(x.caption))
+    ]));
+  });
 
   h2('How it works');
   main.appendChild(el('ol', { class: 'flow' }, M.flow.map(function (s, i) {

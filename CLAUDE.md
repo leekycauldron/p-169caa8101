@@ -33,6 +33,8 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
   `qa` (browse + drill), `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`, `charts.js`);
   content in `docs/data/*.js` as `window.X = …` objects.
 - `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
+- `docs/data/sheets.js` is generated: workbook excerpts shown on member pages, built by `node tools/build-sheets.js`
+  from `reference/raw/xlsx_*.tsv` (ranges, labels and highlights are in the `SPEC` at the top of that script).
 - `docs/assets/model.js` is the JS port of `reference/model_replica.py`; `node tools/test-model.js` checks the six prices.
 - Terms in `docs/data/glossary.js` (plus the aliases in each entry's 4th element) are auto-underlined in answers with a
   hover/tap definition; to explain a new word, add a glossary entry.
@@ -46,6 +48,8 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 - Numbers shown on the site must match `reference/key-numbers.md`; new what-if figures come from
   `reference/model_replica.py`, not from estimation.
 - Site answers follow the rubric's format: conclusion first, one or two sentences of support, no hedging filler.
+- Every explanation and Q&A answer gives a concrete reason with a number (from the model, the filings or a lecture
+  slide), never a bare assertion; assume the reader has no finance background.
 - Depth is conceptual, plain English. The members want to present and defend, not master the lectures.
 - Do not publish lecture text, the guideline, sample reports or student numbers. Paraphrase and cite slide numbers.
 - Anything marked OPEN in `reference/weak-points.md` section E is unknown; do not invent it (for example the source

@@ -60,11 +60,11 @@ Alis: fill in); keep them out of this repo, which is meant to be public.
 ## Status
 - Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
 - Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
-  Not published.
 - Design rules agreed with the user: one page; one primary thing per screen; show little at once (no always-on
   side panels, few tags, few boxes); big type; use the laptop width with list-and-detail rather than long scrolling.
   No talk-track, hand-off or team-rehearsal sections, no explanatory filler or footer.
 - The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
-- Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
-  published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes
-  `lectures/`, `project-resources/`, `reference/raw/` and `project-work/`.
+- Published: public repo `leekycauldron/p-169caa8101` (remote `origin`, branch `main`), GitHub Pages from `/docs` at
+  https://leekycauldron.github.io/p-169caa8101/ . Push to `main` to update the live site. Privacy option (a): noindex,
+  unguessable name; take the repo down after the presentation. `.gitignore` excludes `lectures/`,
+  `project-resources/`, `reference/raw/` and `project-work/`.

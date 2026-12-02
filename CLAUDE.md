@@ -1,0 +1,59 @@
+# RSM332 valuation project — HIMS SELL pitch prep
+
+## What this is
+Group 13's RSM332 (Capital Market Theory, Rotman, Fall 2026) valuation project on Hims & Hers Health (NYSE: HIMS).
+Model, written report and slide deck are submitted. Remaining deliverable: a 7-minute Zoom pitch plus 7-minute Q&A
+in the 30 Nov – 5 Dec 2026 window (slot: fill in). Any member can be asked about any part of the analysis.
+
+This folder holds the preparation website (static, in `docs/`, intended for GitHub Pages) for the five members.
+
+## The pitch in brief
+SELL, target $11.72 vs $17.55 (17 Nov 2026 close), 33.2% downside. FCFE DCF, CAPM cost of equity 16.125%,
+terminal value = average of Gordon growth (2.5%) and a 16.09× exit multiple; comps as a cross-check.
+Thesis: HIMS acquires customers well but must keep paying to hold them (marketing held at 39.2% of revenue).
+
+## Team and model ownership
+| Member | Model part built | Slides presented | Q&A section tags |
+|---|---|---|---|
+| Lydia | Historical data | 3, 9 | history |
+| Gareth | Revenue forecast | 2, 5 | revenue |
+| Alexander | Operating model and FCFE forecast | 1, 4 | opmodel |
+| Alis | Cost of equity and DCF valuation | 6 | coe, dcf |
+| Bryson (user) | Comparables and sensitivity | 7, 8, 10 | comps, sens |
+Everyone must be able to answer on every section. Full names are on the model cover page (which names are Lydia and
+Alis: fill in); keep them out of this repo, which is meant to be public.
+
+## Where things are
+- `project-work/` — submitted model (.xlsx), written report (.pdf), slide deck (.pdf). Source of truth for numbers.
+- `lectures/` — Lecture 1–10 slides. `project-resources/` — project guideline with rubrics, past sample reports.
+- `reference/` — distilled notes for all of the above. Start at `reference/README.md`; do not re-read the PDFs or
+  the workbook unless a reference file is missing something.
+- Website spec: `reference/website-proposal.md`.
+- `docs/` — the site. Plain HTML/CSS/vanilla JS, no build step; opens from `file://`. Pages: `index`, `member.html?who=<name>`,
+  `qa`, `hard`, `numbers`, `whatif`, `glossary`. Shared code in `docs/assets/` (`site.js`, `site.css`, `model.js`);
+  content in `docs/data/*.js` as `window.X = …` objects.
+- `docs/data/qa.js` is generated: edit `reference/qa-bank.md`, then run `node tools/build-qa.js`.
+- `docs/assets/model.js` is the JS port of `reference/model_replica.py`; `node tools/test-model.js` checks the six prices.
+- Terms in `docs/data/glossary.js` (plus the aliases in each entry's 4th element) are auto-underlined in answers with a
+  hover/tap definition; to explain a new word, add a glossary entry.
+- Local preview: `.claude/launch.json` config `prep-site` (python http.server on `docs/`).
+
+## Working rules for this project
+- Numbers shown on the site must match `reference/key-numbers.md`; new what-if figures come from
+  `reference/model_replica.py`, not from estimation.
+- Site answers follow the rubric's format: conclusion first, one or two sentences of support, no hedging filler.
+- Depth is conceptual, plain English. The members want to present and defend, not master the lectures.
+- Do not publish lecture text, the guideline, sample reports or student numbers. Paraphrase and cite slide numbers.
+- Anything marked OPEN in `reference/weak-points.md` section E is unknown; do not invent it (for example the source
+  of beta 2.50).
+
+## Status
+- Reference set complete and verified against the workbook (replica matches $11.72 / $25.91 / $4.14 / $8.63 / $9.27 / $6.86).
+- Website: built in `docs/` and checked in the browser at desktop and phone width (106 Q&A cards, calculator self-test passes).
+  Not published.
+- Placeholders on the site until the team supplies them: talk-track beats and hand-off lines (`talkTrack`, `handoff` in
+  `docs/data/members.js`), seconds per speaker, and the presentation slot.
+- The team has not yet reviewed the weak-point defences (`docs/data/weakpoints.js`, shown as "proposed") or the open items.
+- Git repo on `main`, local only: no remote, not published. Privacy option (a) chosen: everything in `docs/` is
+  published, under an unguessable repo name with noindex, and taken down after the presentation. `.gitignore` excludes
+  `lectures/`, `project-resources/`, `reference/raw/` and `project-work/`.

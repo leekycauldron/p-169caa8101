@@ -1,0 +1,10 @@
+# Course material and raw extracts: never publish
+lectures/
+project-resources/
+reference/raw/
+# Submitted model, report and deck (binaries; carry full names)
+project-work/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HIMS pitch prep — Numbers</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="numbers">
+<main>
+  <h1>Numbers cheat sheet</h1>
+  <p class="lede">US$ millions unless stated. Every figure is from the submitted model, report or deck.</p>
+  <div class="row noprint">
+    <button id="flash" aria-pressed="false">Flash mode: hide numbers</button>
+    <button id="print" class="small">Print</button>
+  </div>
+  <p class="note noprint" id="flashNote" hidden>Numbers are hidden. Say the value, then tap it to check.</p>
+  <div id="sheet"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="data/numbers.js"></script>
+<script>
+(function () {
+  var P = Prep, el = P.el, sheet = document.getElementById('sheet');
+  function hv(tag, text) { var n = el(tag, { class: 'hv', text: text }); n.addEventListener('click', function () { n.classList.toggle('shown'); }); return n; }
+  NUMBERS.forEach(function (g) {
+    sheet.appendChild(el('h2', { id: g.id, text: g.title }));
+    if (g.kv) {
+      var t = el('table', { class: 'kv' }, el('tbody', {}, g.kv.map(function (r) { return el('tr', {}, [el('td', { class: 'wrap', text: r[0] }), hv('td', r[1])]); })));
+      sheet.appendChild(el('div', { class: 'scroll' }, t));
+    } else {
+      var n = g.cols.length;
+      var head = el('thead', {}, el('tr', {}, g.cols.map(function (c) { return el('th', { scope: 'col', text: c }); })));
+      var body = el('tbody', {}, g.rows.map(function (r) {
+        return el('tr', { class: r[n] || null }, r.slice(0, n).map(function (c, i) { return i ? hv('td', c) : el('td', { text: c }); }));
+      }));
+      sheet.appendChild(el('div', { class: 'scroll' }, el('table', {}, [head, body])));
+    }
+    if (g.note) sheet.appendChild(el('p', { class: 'note', text: g.note }));
+  });
+  var flash = document.getElementById('flash');
+  flash.addEventListener('click', function () {
+    var on = sheet.classList.toggle('hide-values');
+    flash.setAttribute('aria-pressed', String(on));
+    flash.textContent = on ? 'Show all numbers' : 'Flash mode: hide numbers';
+    document.getElementById('flashNote').hidden = !on;
+    sheet.querySelectorAll('.hv.shown').forEach(function (n) { n.classList.remove('shown'); });
+  });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>

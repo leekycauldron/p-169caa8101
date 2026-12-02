@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HIMS pitch prep — Hard questions</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="hard">
+<main>
+  <h1>Hard questions</h1>
+  <p class="lede">The 20 places a grader is most likely to push. <b>Everyone gives the same answer.</b> Each defence states the conclusion first and admits the limitation.</p>
+  <div class="placeholder"><b>Proposed, not yet agreed</b><div>These defences were drafted from the model, report and deck. The team has not reviewed them. Check each against the workbook before relying on it.</div></div>
+
+  <h2>Open items only the team can settle</h2>
+  <p class="note">Until these are settled, the honest answer is "we would need to check". Ticks are stored in this browser only. <span id="openCount"></span></p>
+  <div class="panel" id="open"></div>
+
+  <div id="list"></div>
+</main>
+<script src="assets/site.js"></script>
+<script src="data/weakpoints.js"></script>
+<script src="data/glossary.js"></script>
+<script>
+(function () {
+  var P = Prep, el = P.el, list = document.getElementById('list'), open = document.getElementById('open');
+  if (!window.WEAKPOINTS) {
+    list.appendChild(el('div', { class: 'placeholder' }, [el('b', { text: 'Not included in this copy' }), el('div', { text: 'The weak-points content is shared separately as a local file.' })]));
+    open.hidden = true; return;
+  }
+  var done = P.store.get('openDone', {});
+  function count() {
+    var n = OPEN_ITEMS.filter(function (o) { return !done[o.id]; }).length;
+    document.getElementById('openCount').textContent = n + ' of ' + OPEN_ITEMS.length + ' still open.';
+  }
+  OPEN_ITEMS.forEach(function (o) {
+    var cb = el('input', { type: 'checkbox' }); cb.checked = !!done[o.id];
+    cb.addEventListener('change', function () { done[o.id] = cb.checked; P.store.set('openDone', done); count(); });
+    open.appendChild(el('label', { class: 'check', style: 'display:flex;align-items:flex-start;margin:.2rem 0' }, [cb,
+      el('span', {}, [o.text + ' '].concat(o.links.map(function (l) { return el('a', { class: 'tag', href: '#' + l, text: l }); })))]));
+  });
+  count();
+
+  var group = null;
+  WEAKPOINTS.forEach(function (w) {
+    if (w.group !== group) { group = w.group; list.appendChild(el('h2', { text: group })); }
+    var body = el('div', { class: 'back', hidden: true }, [
+      el('p', { class: 'say' }, [el('span', { class: 'lab', text: 'The fact' })].concat(P.say(w.fact))),
+      el('p', {}, [el('span', { class: 'lab', text: 'Say' })].concat(P.say(w.defence))),
+      w.pushed ? el('p', { class: 'more' }, [el('span', { class: 'lab', text: 'If pushed' })].concat(P.say(w.pushed))) : null,
+      w.numbers ? el('p', { class: 'num' }, [el('span', { class: 'lab', text: 'Numbers' })].concat(w.numbers.map(function (n) { return el('span', { class: 'tag', text: n }); }))) : null,
+      w.openNote ? el('div', { class: 'placeholder' }, [el('b', { text: 'Open' }), el('div', { text: w.openNote })]) : null,
+      el('p', { class: 'ref' }, el('a', { href: 'qa.html?section=' + w.section, text: 'Related Q&A cards: ' + P.SECTIONS[w.section] }))
+    ]);
+    var head = el('button', { class: 'q', 'aria-expanded': 'false', onclick: function () { body.hidden = !body.hidden; head.setAttribute('aria-expanded', String(!body.hidden)); } }, [
+      el('span', { class: 'tag', text: w.id }), el('span', { class: 'tag', text: P.SECTIONS[w.section] }),
+      w.open ? el('span', { class: 'tag open', text: 'Open item' }) : null,
+      el('span', { class: 'qtext', text: w.title })
+    ]);
+    list.appendChild(el('article', { class: 'qa', id: w.id }, [head, body]));
+  });
+  function openHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('qa')) { t.querySelector('.back').hidden = false; t.querySelector('.q').setAttribute('aria-expanded', 'true'); t.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+})();
+</script>
+</body>
+</html>

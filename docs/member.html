@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HIMS pitch prep — Member page</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="member">
+<main id="main"></main>
+<script src="assets/site.js"></script>
+<script src="data/qa.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/members.js"></script>
+<script src="data/concepts.js"></script>
+<script src="data/weakpoints.js"></script>
+<script>
+(function () {
+  var P = Prep, el = P.el, main = document.getElementById('main');
+  var q = new URLSearchParams(location.search).get('who');
+  var w = MEMBERS[q] ? q : null;
+
+  if (!w) {
+    main.appendChild(el('h1', { text: 'Member pages' }));
+    main.appendChild(el('p', { class: 'lede', text: 'One page per person, same layout: your part, how it works, the numbers and the questions.' }));
+    var g = el('div', { class: 'grid' });
+    P.ORDER.forEach(function (k) {
+      g.appendChild(el('a', { class: 'panel', href: 'member.html?who=' + k, style: 'text-decoration:none;color:inherit;margin:0' }, [
+        el('h3', { text: MEMBERS[k].name }), el('div', { class: 'note', text: MEMBERS[k].part })
+      ]));
+    });
+    main.appendChild(g);
+    return;
+  }
+
+  var M = MEMBERS[w];
+  document.title = 'HIMS pitch prep — ' + M.name;
+  function h2(t) { main.appendChild(el('h2', { text: t })); }
+  function placeholder(t) { return el('div', { class: 'placeholder' }, [el('b', { text: 'To be drafted' }), el('div', { text: t })]); }
+
+  main.appendChild(el('div', { class: 'row', style: 'justify-content:space-between' }, [
+    el('h1', { text: M.name + ': ' + M.part }),
+    P.who() === w ? el('span', { class: 'tag', text: 'This is you' }) :
+      el('button', { class: 'small', text: 'This is me', onclick: function () { P.setWho(w); location.reload(); } })
+  ]));
+  main.appendChild(el('div', { class: 'row noprint' }, P.ORDER.map(function (k) {
+    return el('a', { class: 'chip', href: 'member.html?who=' + k, 'aria-pressed': String(k === w), style: 'text-decoration:none;display:inline-flex;align-items:center', text: P.NAMES[k] });
+  })));
+
+  h2('Your part in one sentence');
+  main.appendChild(el('div', { class: 'panel' }, [el('p', { text: M.oneLine }), el('p', {}, [el('span', { class: 'lab', text: 'What it proves' }), M.proves])]));
+
+  h2('Your slides and time budget');
+  var sl = el('div', { class: 'panel' });
+  M.slides.forEach(function (n) {
+    var d = DECK[n - 1], from = (d.owner || []).filter(function (o) { return o !== w; }).map(function (o) { return P.NAMES[o]; });
+    var next = DECK[n], hand = next ? (next.speaker === w ? 'you continue with slide ' + (n + 1) : 'hand off to ' + P.NAMES[next.speaker] + ' (slide ' + (n + 1) + ': ' + next.title + ')') : 'end of the pitch';
+    sl.appendChild(el('p', {}, [el('b', { text: 'Slide ' + n + ': ' + d.title }), ' — ' + d.content + '. ',
+      el('span', { class: 'note', text: (from.length ? 'Rests on ' + from.join(' and ') + '\'s model work. ' : '') + 'Then ' + hand + '.' })]));
+  });
+  var others = DECK.filter(function (d) { return d.speaker !== w && (d.owner || []).indexOf(w) >= 0; });
+  if (others.length) sl.appendChild(el('p', { class: 'note', text: 'Your model work is presented by someone else on ' + others.map(function (d) { return 'slide ' + d.n + ' (' + P.NAMES[d.speaker] + ')'; }).join(' and ') + ', so brief them and expect the follow-up questions.' }));
+  sl.appendChild(el('p', { class: 'note', text: 'Guide only: 7 minutes over 10 slides is about 40 seconds a slide, so roughly ' + Math.round(M.slides.length * 42 / 5) * 5 + ' seconds for your ' + M.slides.length + (M.slides.length > 1 ? ' slides' : ' slide') + '. The team has not set exact timings.' }));
+  sl.appendChild(el('p', {}, el('span', { class: 'lab', text: 'What must land from your model part' })));
+  sl.appendChild(el('ul', { class: 'plain' }, M.mustLand.map(function (t) { return el('li', { text: t }); })));
+  main.appendChild(sl);
+
+  h2('Talk track');
+  main.appendChild(M.talkTrack ? el('ol', { class: 'steps panel' }, M.talkTrack.map(function (t) { return el('li', { text: t }); }))
+    : placeholder('4–6 short cues in ' + M.name + '\'s own words, not a script (reading is penalised). Add them to talkTrack in data/members.js.'));
+  h2('Hand-off line');
+  main.appendChild(M.handoff ? el('div', { class: 'panel', text: M.handoff })
+    : placeholder('The one sentence that passes to the next speaker (see who follows each of your slides above). Add it to handoff in data/members.js.'));
+
+  h2('How it works');
+  main.appendChild(el('div', { class: 'panel' }, el('ol', { class: 'steps' }, M.how.map(function (t) { return el('li', { text: t }); }))));
+
+  h2('Concepts you need');
+  main.appendChild(el('div', { class: 'grid' }, M.concepts.map(function (id) {
+    var c = CONCEPTS[id];
+    return el('div', { class: 'panel', style: 'margin:0' }, [
+      el('h3', { text: c.term }), el('p', { text: c.def }),
+      el('p', { class: 'note' }, [el('span', { class: 'lab', text: 'Here' }), c.why]),
+      el('p', { class: 'note' }, [el('span', { class: 'lab', text: 'Lecture' }), c.ref])
+    ]);
+  })));
+
+  h2('Numbers to know cold');
+  var hideBtn = el('button', { class: 'small', text: 'Hide values (tap to reveal)', 'aria-pressed': 'false', onclick: function () {
+    var on = nums.classList.toggle('hide-values');
+    hideBtn.setAttribute('aria-pressed', String(on)); hideBtn.textContent = on ? 'Show all values' : 'Hide values (tap to reveal)';
+    nums.querySelectorAll('.hv').forEach(function (n) { n.classList.remove('shown'); });
+  } });
+  main.appendChild(el('div', { class: 'row noprint' }, hideBtn));
+  var nums = el('div', { class: 'grid' });
+  M.numbers.forEach(function (n) {
+    var v = el('span', { class: 'v hv', text: n[1] });
+    nums.appendChild(el('button', { class: 'reveal', onclick: function () { v.classList.toggle('shown'); } }, [el('span', { text: n[0] }), v]));
+  });
+  main.appendChild(nums);
+
+  h2('Questions on your part');
+  var own = QA.filter(function (c) { return M.sections.indexOf(c.section) >= 0; });
+  var rank = { curveball: 0, core: 1, followup: 2 };
+  own.sort(function (a, b) { return (b.weak.length ? 1 : 0) - (a.weak.length ? 1 : 0) || rank[a.level] - rank[b.level]; });
+  main.appendChild(el('p', { class: 'note', text: own.length + ' cards, weak points first. Tap a question to see the answer.' }));
+  if (window.WEAKPOINTS) {
+    var wp = WEAKPOINTS.filter(function (x) { return M.sections.indexOf(x.section) >= 0; });
+    if (wp.length) main.appendChild(el('p', {}, [el('span', { class: 'lab', text: 'Hard questions on your part' })].concat(
+      wp.map(function (x) { return el('a', { class: 'tag', href: 'hard.html#' + x.id, text: x.id + ' ' + x.title }); }))));
+  }
+  own.forEach(function (c) { main.appendChild(P.qaCard(c)); });
+
+  h2('Your cross-training set');
+  var cross = QA.filter(function (c) { return c.level === 'core' && M.sections.indexOf(c.section) < 0; });
+  main.appendChild(el('p', { class: 'note' }, [cross.length + ' core questions from everyone else\'s sections plus thesis, risks and concepts. This is what the individual Q&A mark tests. ',
+    el('a', { href: 'qa.html?mode=drill&notmine=1', text: 'Drill them' }), '.']));
+  cross.forEach(function (c) { main.appendChild(P.qaCard(c)); });
+})();
+</script>
+</body>
+</html>
